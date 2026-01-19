@@ -1,0 +1,719 @@
+/* Global Vars */
+:root {
+    --bg-color: #111111;
+    --text-color: #f0f0f0;
+    --accent-color: #ff3e3e;
+    --accent-gold: #D4AF37;
+    --college-dropout-yellow: #f5c542;
+    --mbdtf-red: #8b0000;
+    --jik-blue: #0000ff;
+    --ye-green: #39ff14;
+    --font-primary: 'Inter', sans-serif;
+    --font-header: 'Oswald', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-primary);
+    overflow-x: hidden;
+    scroll-snap-type: y mandatory;
+    height: 100vh;
+}
+
+/* Slide Container */
+.slide {
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    scroll-snap-align: start;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid #222;
+}
+
+.content {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    z-index: 2;
+}
+
+/* Typography */
+h1,
+h2,
+h3 {
+    font-family: var(--font-header);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+h2 {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+}
+
+p {
+    font-size: 1.3rem;
+    line-height: 1.6;
+    color: #ddd;
+}
+
+/* Utilities */
+.t-center {
+    text-align: center;
+}
+
+.split-layout {
+    display: flex;
+    gap: 4rem;
+    align-items: center;
+}
+
+.split-layout.reverse {
+    flex-direction: row-reverse;
+}
+
+.text-block,
+.image-block {
+    flex: 1;
+}
+
+.image-block img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Slide 1 - Intro */
+.main-image img {
+    max-height: 30vh;
+    margin-bottom: 3vh;
+    border-radius: 50%;
+    opacity: 1;
+    border: 4px solid #fff;
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+}
+
+.main-title {
+    font-size: 8vw;
+    /* Responsive huge text */
+    margin-bottom: 1rem;
+    line-height: 0.9;
+    white-space: nowrap;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+    letter-spacing: -2px;
+    letter-spacing: -2px;
+}
+
+.dates {
+    font-size: 1.8rem;
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    /* Ensure all caps */
+    letter-spacing: 3px;
+    margin-bottom: 2rem;
+    color: #fff;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.attendees-container {
+    margin-top: 0.5rem;
+    /* Moved up as requested */
+    width: 100%;
+    max-width: 1400px;
+}
+
+.attendees-container h3 {
+    margin-bottom: 2rem;
+    /* Added space between header and list */
+    font-size: 1.5rem;
+    letter-spacing: 3px;
+}
+
+.attendees-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    /* More spread out horizontally */
+    gap: 1.5rem 1rem;
+    text-align: center;
+    font-size: 1.2rem;
+    color: #ddd;
+    font-family: var(--font-header);
+    letter-spacing: 1px;
+}
+
+.attendees-list li {
+    padding: 0.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+}
+
+.attendees-list li:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.1);
+    color: #fff;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+}
+
+/* Slide 2 - College Dropout */
+#slide-2 {
+    background: radial-gradient(circle at center, #7a202c, #2a1a08);
+    /* Maroon/Brown gradient */
+    position: relative;
+    overflow: hidden;
+}
+
+#slide-2 .split-layout {
+    gap: 4rem;
+    max-width: 1400px;
+    height: 100vh;
+    /* Full height container */
+}
+
+#slide-2 .image-block {
+    flex: 2;
+    /* Give image even more space */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+#slide-2 .image-block img {
+    max-height: 90vh;
+    /* Maximize height */
+    max-width: 100%;
+    width: auto;
+    object-fit: contain;
+    /* Ensure full visibility */
+    border: none;
+    /* Image already has a frame */
+    box-shadow: none;
+    /* remove default shadow if generic */
+    filter: drop-shadow(0 20px 50px rgba(0, 0, 0, 0.8));
+    /* Drop shadow on the transparent png/frame */
+    transform: rotate(0deg);
+    /* Reset rotation for clean view */
+}
+
+#slide-2 .text-block {
+    flex: 1;
+    z-index: 15;
+    display: flex;
+    align-items: center;
+}
+
+/* Redesigned Packing List */
+.vinyl-tracklist {
+    background: linear-gradient(135deg, #f5c542, #d6a12b);
+    /* Vivid Gold Gradient */
+    color: #4a0404;
+    /* Deep Maroon text */
+    padding: 3rem;
+    border-radius: 12px;
+    transform: rotate(-3deg);
+    box-shadow: 10px 20px 40px rgba(0, 0, 0, 0.5);
+    position: relative;
+    border: 4px solid #4a0404;
+    /* Maroon Border */
+}
+
+.byu-logo {
+    position: absolute;
+    top: -30px;
+    right: -30px;
+    width: 140px;
+    opacity: 1;
+    transform: rotate(10deg);
+    filter: drop-shadow(2px 5px 5px rgba(0, 0, 0, 0.3));
+}
+
+.vinyl-tracklist h2 {
+    color: #4a0404;
+    border-bottom: 3px dashed #4a0404;
+    font-size: 2.5rem;
+    text-shadow: none;
+    display: block;
+    width: 100%;
+    margin-bottom: 1.5rem;
+}
+
+.tracklist {
+    font-family: 'Oswald', sans-serif;
+    text-transform: uppercase;
+    font-weight: 600;
+    list-style: none;
+    padding-left: 0;
+}
+
+.list-bear {
+    display: block;
+    width: 60px;
+    /* Really small */
+    height: auto;
+    margin: 1rem auto 0 auto;
+    /* Center it below list */
+    opacity: 0.9;
+    filter: drop-shadow(2px 2px 5px rgba(0, 0, 0, 0.3));
+}
+
+.tracklist li {
+    margin-bottom: 1.2rem;
+    /* More space to prevent overlap */
+    font-size: 1.4rem;
+    color: #4a0404;
+    border-bottom: 1px dotted rgba(74, 4, 4, 0.3);
+    padding-bottom: 0.2rem;
+    display: flex;
+    align-items: center;
+}
+
+.tracklist li::before {
+    content: "☐";
+    margin-right: 1rem;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.peeking-man {
+    position: absolute;
+    left: -100px;
+    /* Adjust for new image width */
+    bottom: -50px;
+    height: 55vh;
+    z-index: 20;
+    transform: rotate(15deg);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    filter: drop-shadow(10px 10px 20px rgba(0, 0, 0, 0.6));
+}
+
+.peeking-man:hover {
+    transform: rotate(0deg) translateY(-50px) translateX(50px);
+    /* Pop up effect */
+}
+
+/* Slide 3 - Late Registration */
+#slide-3 {
+    background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.6)), url('images/late_registration.jpg') no-repeat center center/cover;
+}
+
+.address-box {
+    border: 4px solid #dcb35c;
+    padding: 3rem;
+    background: rgba(42, 26, 8, 0.9);
+    display: inline-block;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+    max-width: 600px;
+}
+
+.address-main {
+    font-size: 2rem;
+    color: #fff;
+    margin-bottom: 1rem;
+    font-weight: bold;
+    border-bottom: 1px solid #dcb35c;
+    padding-bottom: 1rem;
+}
+
+/* Hotel Atlante Photo */
+.hotel-photo {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 35%;
+    max-height: 40vh;
+    object-fit: cover;
+    object-position: center top;
+    z-index: 10;
+    mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+    filter: drop-shadow(0 -5px 15px rgba(0, 0, 0, 0.5));
+    border-top: 2px solid #dcb35c;
+    border-left: 2px solid #dcb35c;
+    border-top-left-radius: 20px;
+}
+
+/* Slide 4 - Graduation (Spaceship) */
+#slide-4 {
+    background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+    overflow: hidden;
+    position: relative;
+}
+
+/* Stars effect */
+#slide-4::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image:
+        radial-gradient(white, rgba(255, 255, 255, .8) 1px, transparent 2px),
+        radial-gradient(white, rgba(255, 255, 255, .6) 1px, transparent 2px),
+        radial-gradient(white, rgba(255, 255, 255, .4) 2px, transparent 3px),
+        radial-gradient(white, rgba(255, 255, 255, .2) 2px, transparent 3px);
+    background-size: 150px 150px, 200px 200px, 350px 350px, 550px 550px;
+    background-position: 0 0, 40px 60px, 130px 270px, 70px 100px;
+    z-index: 1;
+}
+
+#slide-4 .content {
+    z-index: 10;
+    position: relative;
+}
+
+#slide-4 h2 {
+    font-family: 'Futura', sans-serif;
+    /* Space-y font */
+    color: #dcb35c;
+    text-shadow: 0 0 10px #d04eec;
+    font-style: italic;
+    font-size: 4rem;
+}
+
+.timeline-simple p {
+    background: rgba(102, 45, 145, 0.6);
+    padding: 1rem 2rem;
+    margin-bottom: 1rem;
+    border-radius: 30px;
+    border: 1px solid #ff00ff;
+    box-shadow: 0 0 15px #ff00ff;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: #fff;
+    transition: transform 0.3s;
+}
+
+.timeline-simple p:hover {
+    transform: scale(1.05) translateX(10px);
+}
+
+#slide-4 .image-block img {
+    animation: float 6s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px #ff00ff);
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0px) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-20px) rotate(2deg);
+    }
+
+    100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+}
+
+/* Slide 5 - MBDTF (Brothas in Mexico) */
+#slide-5 {
+    background: linear-gradient(rgba(139, 0, 0, 0.85), rgba(0, 0, 0, 0.9)), url('images/plaza_de_los_toros.jpg') no-repeat center center/cover;
+    border: 10px solid #dcb35c;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.mbdtf-title {
+    color: #f8eeb0;
+    font-size: 5rem;
+    text-shadow: 4px 4px 0px #8b0000;
+    font-family: 'Impact', sans-serif;
+    letter-spacing: 2px;
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+}
+
+/* Minimalist Schedule for Slide 5 */
+.mbdtf-schedule.minimalist {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    width: 100%;
+    margin-top: 2rem;
+    text-align: center;
+}
+
+.mbdtf-schedule.minimalist p {
+    font-size: 2.5rem;
+    font-family: 'Helvetica Neue', sans-serif;
+    font-weight: 300;
+    letter-spacing: 1px;
+    color: #fff;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.8);
+    margin: 0;
+}
+
+.mbdtf-schedule.minimalist .sub-text {
+    font-size: 1.5rem;
+    opacity: 0.9;
+    display: block;
+    margin-top: 0.5rem;
+}
+
+.gold-text {
+    color: #f8eeb0;
+    font-weight: bold;
+}
+
+/* Hide bullring for now to focus on art/itinerary as specific request was 'red album cover bigger part' */
+.mbdtf-image {
+    display: none;
+}
+
+.mbdtf-art img {
+    width: 100%;
+    height: auto;
+    border: 4px solid #000;
+    box-shadow: 10px 10px 0px #8b0000;
+}
+
+/* Slide 6 - JIK (Closed on Sunday) */
+#slide-6 {
+    background: #e0f2ff;
+    /* Peaceful light blue */
+    color: #000080;
+}
+
+.peaceful-ye {
+    border-radius: 500px 500px 0 0;
+    /* Arch shape */
+    box-shadow: 0 20px 60px rgba(0, 0, 100, 0.2);
+    border-bottom: 10px solid #000080;
+    max-height: 70vh;
+}
+
+#slide-6 h2 {
+    color: #000080;
+    font-size: 4rem;
+    letter-spacing: -2px;
+}
+
+.timeline-centered p {
+    color: #000080;
+    font-size: 1.5rem;
+    border-bottom: 1px solid rgba(0, 0, 128, 0.2);
+    padding: 1rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Slide 7 - Optional */
+#slide-7 {
+    background: #fdfdfd;
+}
+
+.activity-list li {
+    margin-bottom: 0.8rem;
+    font-size: 1.1rem;
+    /* Smaller as requested */
+    list-style: none;
+    color: #000;
+    font-family: 'United Sans', 'Impact', 'Oswald', sans-serif;
+    /* Athletic font */
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 1rem;
+    background: #fff;
+    border: 2px solid #ce1141;
+    /* Bulls Red */
+    border-left: 10px solid #ce1141;
+    box-shadow: 4px 4px 0px #000;
+    /* Hard shadow */
+    transition: all 0.2s ease;
+    cursor: default;
+}
+
+.activity-list li:hover {
+    background: #ce1141;
+    color: #fff;
+    border-color: #000;
+    border-left-color: #000;
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px #000;
+}
+
+.activity-list-title {
+    color: #ce1141;
+    font-family: 'Impact', sans-serif;
+    font-size: 2rem;
+    text-transform: uppercase;
+    border-bottom: 4px solid #000;
+    display: inline-block;
+    margin-bottom: 1.5rem;
+}
+
+.spanish-corner {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 5px solid #000;
+}
+
+.spanish-corner h3 {
+    color: #000;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    background: #000;
+    color: #fff;
+    display: inline-block;
+    padding: 0.2rem 1rem;
+}
+
+.spanish-corner p {
+    color: #333;
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+}
+
+.me-no-hablo {
+    transform: rotate(3deg);
+    border: 15px solid #fff;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    max-height: 60vh;
+}
+
+.meme-container {
+    text-align: center;
+}
+
+/* Slide 8 - Ye */
+#slide-8 {
+    background: url('images/ye_4.jpg') no-repeat center center/cover;
+    position: relative;
+    overflow: hidden;
+}
+
+#slide-8::before {
+    content: "";
+    /* Animated overlay to breathe life */
+    position: absolute;
+    top: -5%;
+    left: -5%;
+    right: -5%;
+    bottom: -5%;
+    background: inherit;
+    filter: brightness(1.1);
+    z-index: 0;
+    animation: breathe 20s infinite alternate;
+}
+
+@keyframes breathe {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.05);
+    }
+}
+
+#slide-8 .content {
+    position: relative;
+    z-index: 5;
+}
+
+/* Remove previous overlay, just text */
+#slide-8 .content {
+    background: none;
+    backdrop-filter: none;
+    text-align: center;
+    position: absolute;
+    width: 100%;
+    bottom: 5vh;
+    /* Position at bottom */
+    top: auto;
+    transform: none;
+}
+
+.ye-text {
+    color: #39ff14;
+    font-family: 'Brush Script MT', cursive;
+    font-size: 8rem;
+    text-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+    margin-bottom: 2rem;
+}
+
+.neon-text p {
+    color: #fff;
+    font-weight: bold;
+    font-size: 1.5rem;
+    text-transform: lowercase;
+    letter-spacing: 5px;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.8);
+    margin-bottom: 0.5rem;
+}
+
+.neon-text {
+    background: rgba(0, 0, 0, 0.4);
+    padding: 2rem;
+    display: inline-block;
+    border-radius: 8px;
+    backdrop-filter: blur(5px);
+}
+
+/* Print Styles */
+/* Print Styles */
+@media print {
+    @page {
+        size: landscape;
+        margin: 0;
+    }
+
+    body {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .slide {
+        page-break-after: always;
+        height: 100vh;
+        width: 100vw;
+        border: none;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    /* Hide scrollbars or UI if any */
+    ::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .attendees-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .split-layout {
+        flex-direction: column;
+    }
+
+    .split-layout.reverse {
+        flex-direction: column;
+    }
+
+    .mbdtf-grid {
+        grid-template-columns: 1fr;
+    }
+}
